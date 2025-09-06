@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Feedback System</title>
+    <link rel="stylesheet" href="/Users/akash/Resume-Feedback-System/ui/style.css">
+    <!-- Add GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Resume Feedback System</h1>
+        <p class="subtitle">Upload your resume to get instant feedback and suggestions.</p>
+    </div>
+    <div class="main-content">
+        <form class="upload-form">
+            <label for="resume" class="file-label">Choose your resume file</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+            <button type="submit" class="upload-btn">Upload Resume</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+.js
+document.addEventListener('DOMContentLoaded', () => {
+    // Initial animations when page loads
+    const tl = gsap.timeline();
+    
+    tl.from('.header', {
+        y: -50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+    })
+    .from('.header h1', {
+        scale: 0.5,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'back.out(1.7)'
+    }, '-=0.5')
+    .from('.subtitle', {
+        y: 20,
+        opacity: 0,
+        duration: 0.5
+    }, '-=0.3')
+    .from('.main-content', {
+        y: 100,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power4.out'
+    }, '-=0.2')
+    .from('.upload-form', {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'back.out(1.7)'
+    }, '-=0.4');
+
+    // Interactive animations
+    const uploadBtn = document.querySelector('.upload-btn');
+    const fileInput = document.querySelector('input[type="file"]');
+
+    // Button hover animation
+    uploadBtn.addEventListener('mouseenter', () => {
+        gsap.to(uploadBtn, {
+            scale: 1.05,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+    });
+
+    uploadBtn.addEventListener('mouseleave', () => {
+        gsap.to(uploadBtn, {
+            scale: 1,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+    });
+
+    // File input animation on change
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            gsap.to('.file-label', {
+                scale: 1.05,
+                color: '#ff4500',
+                duration: 0.3,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+    });
+
+    // Form submission animation
+    document.querySelector('.upload-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Animate button during upload
+        gsap.to(uploadBtn, {
+            scale: 0.95,
+            duration: 0.1,
+            yoyo: true,
+            repeat: 1
+        });
+
+        // Add your form submission logic here
+        console.log('Form submitted!');
+    });
+});
